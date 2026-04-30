@@ -21,12 +21,28 @@
   <div class="deals-container">
     <ion-spinner *ngIf="isLoading" name="dots" color="primary" class="loader"></ion-spinner>
 
-    <div *ngIf="!isLoading && displayedDeals.length === 0" class="empty-state">
-      <ion-icon name="search" size="large"></ion-icon>
-      <p>{{ searchQuery ? 'No se encontraron resultados' : 'Cargando ofertas...' }}</p>
+    <div *ngIf="hasError && !isLoading" class="error-state">
+      <ion-icon name="warning" size="large" color="danger"></ion-icon>
+      <h2>Error de conexión</h2>
+      <p>{{ errorMessage }}</p>
+      <ion-button fill="outline" color="primary" (click)="retryLoad()">
+        <ion-icon name="refresh" slot="start"></ion-icon>
+        Reintentar
+      </ion-button>
     </div>
 
-    <div class="deals-grid">
+    <div *ngIf="!isLoading && !hasError && displayedDeals.length === 0 && !searchQuery" class="empty-state">
+      <ion-icon name="game-controller" size="large"></ion-icon>
+      <p>Cargando ofertas increíbles...</p>
+    </div>
+
+    <div *ngIf="!isLoading && !hasError && displayedDeals.length === 0 && searchQuery" class="empty-state">
+      <ion-icon name="search" size="large"></ion-icon>
+      <h2>No se encontraron resultados</h2>
+      <p>No encontramos ofertas para "{{ searchQuery }}".<br>Prueba con otro término de búsqueda.</p>
+    </div>
+
+    <div *ngIf="!isLoading && !hasError && displayedDeals.length > 0" class="deals-grid">
       <ion-card *ngFor="let deal of displayedDeals" class="deal-card" (click)="openGameDetail(deal)">
         <div class="card-image-wrapper">
           <img [src]="deal.thumb || 'assets/icon/favicon.png'" [alt]="deal.title || 'Juego disponible'"

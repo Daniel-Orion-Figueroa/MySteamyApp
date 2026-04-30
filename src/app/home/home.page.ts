@@ -14,6 +14,8 @@ export class HomePage implements OnInit {
   searchResults: any[] = [];
   searchQuery: string = '';
   isLoading = false;
+  hasError = false;
+  errorMessage = '';
 
   constructor(
     private cheapSharkService: CheapSharkService,
@@ -26,6 +28,8 @@ export class HomePage implements OnInit {
 
   async loadTopDeals() {
     this.isLoading = true;
+    this.hasError = false;
+    this.errorMessage = '';
 
     try {
       const res = await this.cheapSharkService.getTopDeals();
@@ -33,6 +37,9 @@ export class HomePage implements OnInit {
       console.log('Top deals', res);
     } catch (err) {
       console.error('Error cargando top deals', err);
+      this.hasError = true;
+      this.errorMessage = 'No se pudieron cargar las ofertas. Verifica tu conexión a internet.';
+      this.topDeals = [];
     } finally {
       this.isLoading = false;
     }
@@ -44,10 +51,14 @@ export class HomePage implements OnInit {
 
     if (!query) {
       this.searchResults = [];
+      this.hasError = false;
+      this.errorMessage = '';
       return;
     }
 
     this.isLoading = true;
+    this.hasError = false;
+    this.errorMessage = '';
 
     try {
       const results = await this.cheapSharkService.getDealsByTitle(query);
@@ -55,6 +66,8 @@ export class HomePage implements OnInit {
       console.log('Search results for', query, results);
     } catch (err) {
       console.error('Error buscando ofertas', err);
+      this.hasError = true;
+      this.errorMessage = 'Error al buscar ofertas. Inténtalo de nuevo.';
       this.searchResults = [];
     } finally {
       this.isLoading = false;
@@ -73,6 +86,14 @@ export class HomePage implements OnInit {
       }
     });
     await modal.present();
+  }
+
+  retryLoad() {
+    if (this.searchQuery) {
+      this.onSearchChange({ detail: { value: this.searchQuery } });
+    } else {
+      this.loadTopDeals();
+    }
   }
 }
 
