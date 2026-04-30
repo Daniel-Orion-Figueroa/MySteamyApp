@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { ModalController } from '@ionic/angular';
 import { CheapSharkService } from '../services/cheapshark.service';
+import { GameDetailModalComponent } from './components/game-detail-modal/game-detail-modal.component';
 
 @Component({
   selector: 'app-home',
@@ -13,7 +15,10 @@ export class HomePage implements OnInit {
   searchQuery: string = '';
   isLoading = false;
 
-  constructor(private cheapSharkService: CheapSharkService) {}
+  constructor(
+    private cheapSharkService: CheapSharkService,
+    private modalController: ModalController
+  ) {}
 
   ngOnInit() {
     this.loadTopDeals();
@@ -58,6 +63,16 @@ export class HomePage implements OnInit {
 
   get displayedDeals(): any[] {
     return this.searchQuery ? this.searchResults : this.topDeals;
+  }
+
+  async openGameDetail(game: any) {
+    const modal = await this.modalController.create({
+      component: GameDetailModalComponent,
+      componentProps: {
+        game: game
+      }
+    });
+    await modal.present();
   }
 }
 

@@ -27,7 +27,7 @@
     </div>
 
     <div class="deals-grid">
-      <ion-card *ngFor="let deal of displayedDeals" class="deal-card">
+      <ion-card *ngFor="let deal of displayedDeals" class="deal-card" (click)="openGameDetail(deal)">
         <div class="card-image-wrapper">
           <img [src]="deal.thumb || 'assets/icon/favicon.png'" [alt]="deal.title || 'Juego disponible'"
             class="deal-image" />

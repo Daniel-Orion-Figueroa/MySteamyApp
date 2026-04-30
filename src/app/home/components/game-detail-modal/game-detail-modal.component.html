@@ -1,0 +1,58 @@
+<ion-header>
+    <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+            <ion-button (click)="closeModal()">
+                <ion-icon name="close" slot="icon-only"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>Detalles del Juego</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="modal-content">
+    <div class="game-header">
+        <img [src]="game?.thumb || 'assets/icon/favicon.png'" [alt]="game?.title" class="game-image" />
+        <div *ngIf="game?.savings > 0" class="modal-savings-badge">
+            -{{ game?.savings | number:'1.0-0' }}%
+        </div>
+    </div>
+
+    <div class="game-info">
+        <h1 class="game-title">{{ game?.title || 'Título no disponible' }}</h1>
+
+        <div class="price-section">
+            <div class="price-item">
+                <span class="price-label">Precio:</span>
+                <span class="price-sale">{{ game?.salePrice ?? '0.00' }} USD</span>
+            </div>
+            <div class="price-item" *ngIf="game?.normalPrice !== game?.salePrice">
+                <span class="price-label">Original:</span>
+                <span class="price-original">{{ game?.normalPrice ?? '0.00' }} USD</span>
+            </div>
+            <div class="price-item">
+                <span class="price-label">Ahorro:</span>
+                <span class="price-saving">{{ game?.savings ? (game?.savings | number:'1.0-0') : 0 }}%</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-item">
+                <span class="info-label">Tienda:</span>
+                <span class="info-value">{{ game?.storeID || 'N/A' }}</span>
+            </div>
+            <div class="info-item" *ngIf="game?.gameID">
+                <span class="info-label">ID del Juego:</span>
+                <span class="info-value">{{ game?.gameID }}</span>
+            </div>
+            <div class="info-item" *ngIf="game?.metacriticScore">
+                <span class="info-label">Rating:</span>
+                <span class="info-value rating">{{ game?.metacriticScore }}</span>
+            </div>
+        </div>
+
+        <ion-button expand="block" color="primary" (click)="openDeal()" class="open-deal-btn">
+            <ion-icon name="open-outline" slot="start"></ion-icon>
+            Ver Oferta en CheapShark
+        </ion-button>
+    </div>
+</ion-content>
