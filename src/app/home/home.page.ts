@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { CheapSharkService } from '../services/cheapshark.service';
-import { GameDetailModalComponent } from './components/game-detail-modal/game-detail-modal.component';
+import { GameDetailModalComponent } from '../shared/components/game-detail-modal/game-detail-modal.component';
 
 @Component({
   selector: 'app-home',

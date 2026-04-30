@@ -54,5 +54,10 @@
             <ion-icon name="open-outline" slot="start"></ion-icon>
             Ver Oferta en CheapShark
         </ion-button>
+
+        <ion-button expand="block" fill="outline" color="danger" (click)="saveFavorite()" class="favorite-btn">
+            <ion-icon [name]="favoriteSaved ? 'heart' : 'heart-outline'" slot="start"></ion-icon>
+            {{ favoriteSaved ? 'Favorito guardado' : 'Guardar favorito' }}
+        </ion-button>
     </div>
 </ion-content>
