@@ -1,20 +1,48 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      Blank
+      🎮 My Steamy App
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="deals-content">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+    <ion-toolbar color="primary">
+      <ion-title size="large">{{ searchQuery ? 'Resultados' : 'Top Ofertas' }}</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="search-container">
+    <ion-searchbar placeholder="Busca tu juego..." [(ngModel)]="searchQuery" (ionInput)="onSearchChange($event)"
+      animated></ion-searchbar>
+  </div>
+
+  <div class="deals-container">
+    <ion-spinner *ngIf="isLoading" name="dots" color="primary" class="loader"></ion-spinner>
+
+    <div *ngIf="!isLoading && displayedDeals.length === 0" class="empty-state">
+      <ion-icon name="search" size="large"></ion-icon>
+      <p>{{ searchQuery ? 'No se encontraron resultados' : 'Cargando ofertas...' }}</p>
+    </div>
+
+    <div class="deals-grid">
+      <ion-card *ngFor="let deal of displayedDeals" class="deal-card">
+        <div class="card-image-wrapper">
+          <img [src]="deal.thumb" alt="{{ deal.title }}" class="deal-image" />
+          <div *ngIf="deal.savings" class="savings-badge">-{{ deal.savings | number:'1.0-0' }}%</div>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="deal-title">{{ deal.title }}</ion-card-title>
+          <ion-card-subtitle class="deal-price">
+            <span class="original-price">{{ deal.normalPrice }} USD</span>
+            <span class="sale-price">{{ deal.salePrice }} USD</span>
+          </ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="deal-store">Tienda ID: {{ deal.storeID }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
   </div>
 </ion-content>

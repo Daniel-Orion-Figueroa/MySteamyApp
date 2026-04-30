@@ -9,6 +9,8 @@ import { CheapSharkService } from '../services/cheapshark.service';
 })
 export class HomePage implements OnInit {
   topDeals: any[] = [];
+  searchResults: any[] = [];
+  searchQuery: string = '';
   isLoading = false;
 
   constructor(private cheapSharkService: CheapSharkService) {}
@@ -29,6 +31,33 @@ export class HomePage implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  async onSearchChange(event: any) {
+    const query = event.detail.value?.trim() || '';
+    this.searchQuery = query;
+
+    if (!query) {
+      this.searchResults = [];
+      return;
+    }
+
+    this.isLoading = true;
+
+    try {
+      const results = await this.cheapSharkService.getDealsByTitle(query);
+      this.searchResults = results;
+      console.log('Search results for', query, results);
+    } catch (err) {
+      console.error('Error buscando ofertas', err);
+      this.searchResults = [];
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  get displayedDeals(): any[] {
+    return this.searchQuery ? this.searchResults : this.topDeals;
   }
 }
 
