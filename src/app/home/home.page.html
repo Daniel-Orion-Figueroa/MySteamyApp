@@ -29,11 +29,8 @@
     <div class="deals-grid">
       <ion-card *ngFor="let deal of displayedDeals" class="deal-card">
         <div class="card-image-wrapper">
-          <img
-            [src]="deal.thumb || 'assets/icon/favicon.png'"
-            [alt]="deal.title || 'Juego disponible'"
-            class="deal-image"
-          />
+          <img [src]="deal.thumb || 'assets/icon/favicon.png'" [alt]="deal.title || 'Juego disponible'"
+            class="deal-image" />
           <div *ngIf="deal.savings > 0" class="savings-badge">
             -{{ deal.savings | number:'1.0-0' }}%
           </div>
