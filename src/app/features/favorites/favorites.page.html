@@ -1,13 +1,16 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <ion-title>🎮 Mis Favoritos</ion-title>
+  <ion-toolbar color="primary" class="premium-header">
+    <ion-title class="header-title outfit">
+      <span class="header-icon">❤️</span>
+      <span class="header-text">Mis Favoritos</span>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="favorites-content">
   <ion-header collapse="condense">
     <ion-toolbar color="primary">
-      <ion-title size="large">Favoritos</ion-title>
+      <ion-title size="large" class="outfit">Favoritos</ion-title>
     </ion-toolbar>
   </ion-header>
 
@@ -33,7 +36,8 @@
         </ion-card-header>
 
         <ion-card-content>
-          <p class="favorite-store">Descuento: {{ favoriteGame.savings ? (favoriteGame.savings | number:'1.0-0') : 0 }}%</p>
+          <p class="favorite-store">Descuento: {{ favoriteGame.savings ? (favoriteGame.savings | number:'1.0-0') : 0 }}%
+          </p>
           <p class="favorite-store">Tienda: {{ favoriteGame.storeID || 'N/A' }}</p>
         </ion-card-content>
       </ion-card>

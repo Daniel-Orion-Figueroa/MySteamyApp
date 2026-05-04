@@ -1,7 +1,8 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <ion-title>
-      🎮 My Steamy App
+  <ion-toolbar color="primary" class="premium-header">
+    <ion-title class="header-title outfit">
+      <span class="header-icon">🎮</span>
+      <span class="header-text">My Steamy App</span>
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,7 +10,7 @@
 <ion-content [fullscreen]="true" class="deals-content">
   <ion-header collapse="condense">
     <ion-toolbar color="primary">
-      <ion-title size="large">{{ searchQuery ? 'Resultados' : 'Top Ofertas' }}</ion-title>
+      <ion-title size="large" class="outfit">{{ searchQuery ? 'Resultados' : 'Top Ofertas' }}</ion-title>
     </ion-toolbar>
   </ion-header>
 

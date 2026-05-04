@@ -1,0 +1,31 @@
+:host {
+  ion-tabs {
+    --background: #f8f9f8;
+
+    ion-tab-bar {
+      --background: #1e7e34;
+      --border-color: rgba(0, 0, 0, 0.1);
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 -2px 8px rgba(30, 126, 52, 0.1);
+
+      ion-tab-button {
+        --color: rgba(255, 255, 255, 0.6);
+        --color-selected: #ffffff;
+        --padding-bottom: 1px;
+        --padding-end: 12px;
+        --padding-start: 12px;
+        --padding-top: 1px;
+
+        ion-icon {
+          font-size: 24px;
+          margin-bottom: 4px;
+        }
+
+        ion-label {
+          font-size: 12px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
